@@ -1,0 +1,286 @@
+/* --- DYNAMIC LIGHT MODE BACKGROUND --- */
+#light-mode-background {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: none; /* Hidden by default */
+}
+
+html:not(.dark) #light-mode-background {
+  display: block; /* Only show in light mode */
+}
+
+/* --- DYNAMIC STARFIELD BACKGROUND --- */
+html {
+  /* Default light mode background */
+  background-color: #f3f4f6; /* gray-100 */
+  overflow-x: hidden; /* Prevent horizontal scrollbars */
+}
+html.dark {
+  /* Set a deep space color as the base background for dark mode */
+  background-color: #0c0d14;
+}
+
+/* Define a single animation for star movement */
+@keyframes move-stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2000px); }
+}
+
+/* New, more complex animation for a realistic sparkle and glow effect */
+@keyframes sparkle {
+  0%, 100% { opacity: 0.4; }
+  20% { opacity: 1; }
+  40% { opacity: 0.5; }
+  60% { opacity: 0.9; }
+  80% { opacity: 0.3; }
+}
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  /* Make the height taller than the view to allow for seamless vertical scrolling */
+  height: 300%; 
+  display: none; /* Hidden by default */
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+.dark .stars {
+  display: block; /* Only show stars in dark mode */
+}
+
+/* Layer 1: Small, dense, slow stars (far away) */
+#stars-sm {
+  /* Softer gradient for a subtle glow */
+  background-image:
+    radial-gradient(circle, #ffffff 0, rgba(255, 255, 255, 0.8) 0.5px, transparent 1px),
+    radial-gradient(circle, #ffffff 0, rgba(255, 255, 255, 0.6) 0.8px, transparent 1.5px);
+  background-size: 300px 300px;
+  /* Use the new sparkle animation with a longer, slower period */
+  animation: move-stars 200s linear infinite, sparkle 7s ease-in-out infinite;
+}
+
+/* Layer 2: Medium-sized, faster stars */
+#stars-md {
+  /* Gradient with a more pronounced glow */
+  background-image:
+    radial-gradient(circle, #ffffff 0, rgba(255, 255, 255, 0.8) 1px, transparent 3px),
+    radial-gradient(circle, #ffffff 0, rgba(255, 255, 255, 0.6) 1.5px, transparent 4px);
+  background-size: 500px 500px;
+  /* Faster sparkle animation */
+  animation: move-stars 120s linear infinite, sparkle 5s ease-in-out infinite;
+}
+
+/* Layer 3: Large, fastest 'glowing' stars (closest) */
+#stars-lg {
+  /* Widest gradient for the brightest glow */
+  background-image:
+    radial-gradient(circle, #ffffff 0, rgba(255, 255, 255, 0.6) 2px, transparent 6px),
+    radial-gradient(circle, #ffffff 0, rgba(255, 255, 255, 0.4) 3px, transparent 8px);
+  background-size: 800px 800px;
+  /* Fastest, most noticeable sparkle */
+  animation: move-stars 80s linear infinite, sparkle 3s ease-in-out infinite;
+}
+
+/* --- CLASSICAL MONUMENTS BACKGROUND --- */
+#background-photos-container {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1; /* Above stars, below root content */
+  pointer-events: none;
+  display: none; /* Hidden by default */
+}
+
+.dark #background-photos-container {
+  display: block; /* Only show photos in dark mode */
+}
+
+
+#background-photos-container img {
+  position: absolute;
+  width: auto;
+  height: auto;
+  opacity: 0; /* Animated in */
+  mix-blend-mode: screen; /* Blend nicely with the starfield */
+  filter: grayscale(1) contrast(1.1) brightness(0.6) blur(1px); /* Stone statue look */
+  animation: drift-fade infinite alternate;
+  border-radius: 8px;
+  box-shadow: 0 0 20px 5px rgba(0,0,0,0.5);
+}
+
+@keyframes drift-fade {
+  0% {
+    transform: translate(0, 0) rotate(-5deg) scale(1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.12;
+  }
+  75% {
+    opacity: 0.12;
+  }
+  100% {
+    transform: translate(10vw, -15vh) rotate(5deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Individual photo styles for variety */
+#photo1 {
+    top: 5vh;
+    left: 5vw;
+    max-width: 30vw;
+    animation-duration: 45s;
+    animation-delay: 0s;
+}
+
+#photo2 {
+    bottom: 10vh;
+    right: 8vw;
+    max-width: 25vw;
+    animation-duration: 55s;
+    animation-delay: -10s;
+}
+
+#photo3 {
+    top: 20vh;
+    right: 20vw;
+    max-width: 20vw;
+    animation-duration: 65s;
+    animation-delay: -20s;
+}
+
+#photo4 {
+    bottom: 5vh;
+    left: 15vw;
+    max-width: 28vw;
+    animation-duration: 75s;
+    animation-delay: -30s;
+}
+
+
+/* --- TEXT SHADOWS FOR CONTRAST --- */
+
+/* Base retro shadow for light mode - a crisp, hard shadow */
+.text-shadow-retro {
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
+}
+
+/* Enhanced multi-layer retro shadow for dark mode - adds a neon glow and outline */
+html.dark .text-shadow-retro {
+  text-shadow:
+    /* Hard shadow for depth */
+    2px 2px 0px #000,
+    /* Neon glow effect */
+    0 0 5px #a5f3fc,
+    0 0 10px #22d3ee;
+}
+
+/* Subtle shadow for text on light backgrounds, like polaroid captions */
+.text-shadow-polaroid {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+
+/* --- UTILITY & ANIMATION CLASSES --- */
+
+/* Blinking cursor for text elements */
+.blinking-cursor {
+  font-weight: bold;
+  animation: blink 1s step-start 0s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Glitch effect for text (used in GeneratingDisplay) */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+  clip-path: inset(50% 0 50% 0);
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -1px 0 #ff00c1;
+  animation: glitch-anim-1 2s linear infinite reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -1px 0 #00fff9;
+  animation: glitch-anim-2 2s linear infinite reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% { clip-path: inset(22% 0 75% 0); }
+  5% { clip-path: inset(55% 0 2% 0); }
+  10% { clip-path: inset(54% 0 35% 0); }
+  15% { clip-path: inset(47% 0 28% 0); }
+  20% { clip-path: inset(77% 0 16% 0); }
+  25% { clip-path: inset(2% 0 85% 0); }
+  30% { clip-path: inset(34% 0 54% 0); }
+  35% { clip-path: inset(6% 0 45% 0); }
+  40% { clip-path: inset(84% 0 1% 0); }
+  45% { clip-path: inset(50% 0 10% 0); }
+  50% { clip-path: inset(23% 0 67% 0); }
+  55% { clip-path: inset(73% 0 25% 0); }
+  60% { clip-path: inset(58% 0 32% 0); }
+  65% { clip-path: inset(21% 0 74% 0); }
+  70% { clip-path: inset(86% 0 3% 0); }
+  75% { clip-path: inset(48% 0 43% 0); }
+  80% { clip-path: inset(83% 0 11% 0); }
+  85% { clip-path: inset(34% 0 65% 0); }
+  90% { clip-path: inset(9% 0 83% 0); }
+  95% { clip-path: inset(72% 0 18% 0); }
+  100% { clip-path: inset(46% 0 51% 0); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip-path: inset(89% 0 3% 0); }
+  5% { clip-path: inset(14% 0 84% 0); }
+  10% { clip-path: inset(93% 0 4% 0); }
+  15% { clip-path: inset(39% 0 59% 0); }
+  20% { clip-path: inset(100% 0 1% 0); }
+  25% { clip-path: inset(43% 0 44% 0); }
+  30% { clip-path: inset(69% 0 13% 0); }
+  35% { clip-path: inset(32% 0 56% 0); }
+  40% { clip-path: inset(1% 0 92% 0); }
+  45% { clip-path: inset(86% 0 13% 0); }
+  50% { clip-path: inset(41% 0 58% 0); }
+  55% { clip-path: inset(72% 0 2% 0); }
+  60% { clip-path: inset(91% 0 1% 0); }
+  65% { clip-path: inset(55% 0 33% 0); }
+  70% { clip-path: inset(3% 0 94% 0); }
+  75% { clip-path: inset(64% 0 30% 0); }
+  80% { clip-path: inset(8% 0 87% 0); }
+  85% { clip-path: inset(51% 0 38% 0); }
+  90% { clip-path: inset(78% 0 19% 0); }
+  95% { clip-path: inset(19% 0 71% 0); }
+  100% { clip-path: inset(88% 0 9% 0); }
+}
